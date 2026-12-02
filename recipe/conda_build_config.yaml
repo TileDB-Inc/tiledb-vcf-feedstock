@@ -6,3 +6,10 @@ channel_sources:
   - conda-forge,tiledb
 channel_targets:
   - tiledb main
+# Pin macOS to clang 19: spdlog 1.12.0 (bundled fmt 10.1) fails with clang 21
+# in C++20 (-Wdeprecated-literal-operator under -Werror, plus a consteval error).
+# Remove once TileDB-VCF builds a newer spdlog.
+c_compiler_version:    # [osx]
+  - 19                 # [osx]
+cxx_compiler_version:  # [osx]
+  - 19                 # [osx]
